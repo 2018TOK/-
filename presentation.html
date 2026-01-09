@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>撬棍机械使用培训</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: #0f172a;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            padding: 60px 80px;
+            color: white;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .slide-header {
+            border-bottom: 3px solid #60a5fa;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .slide-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .slide-subtitle {
+            font-size: 24px;
+            color: #93c5fd;
+            font-weight: 300;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .content-title {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #dbeafe;
+        }
+
+        .content-list {
+            list-style: none;
+            font-size: 24px;
+            line-height: 2;
+        }
+
+        .content-list li {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .content-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-size: 28px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .column {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .column h3 {
+            color: #60a5fa;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .column ul {
+            list-style: none;
+            font-size: 20px;
+            line-height: 1.8;
+        }
+
+        .column ul li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .column ul li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #93c5fd;
+        }
+
+        .highlight-box {
+            background: rgba(239, 68, 68, 0.2);
+            border: 2px solid #ef4444;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            font-size: 22px;
+        }
+
+        .highlight-box strong {
+            color: #fca5a5;
+            font-size: 26px;
+        }
+
+        .center-content {
+            text-align: center;
+            justify-content: center;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid #60a5fa;
+            color: white;
+            padding: 12px 25px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: rgba(96, 165, 250, 0.4);
+            transform: scale(1.05);
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            color: #93c5fd;
+            font-size: 18px;
+            z-index: 100;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+            list-style: none;
+        }
+
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 25px;
+            padding-left: 60px;
+            position: relative;
+            font-size: 22px;
+        }
+
+        .steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #60a5fa;
+            color: #1e3a8a;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- 幻灯片1: 封面 -->
+        <div class="slide active">
+            <div class="slide-content center-content">
+                <h1 style="font-size: 64px; margin-bottom: 30px;">撬棍机械使用培训</h1>
+                <p style="font-size: 32px; color: #93c5fd; margin-bottom: 20px;">专业操作与安全规范</p>
+                <p style="font-size: 24px; color: #dbeafe; margin-top: 60px;">工业安全培训系列课程</p>
+                <p style="font-size: 20px; color: #93c5fd; margin-top: 20px;">2025年1月</p>
+            </div>
+        </div>
+
+        <!-- 幻灯片2: 培训目标 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">培训目标</h1>
+                <p class="slide-subtitle">Training Objectives</p>
+            </div>
+            <div class="slide-content">
+                <ul class="content-list">
+                    <li>掌握撬棍机械的基本结构与工作原理</li>
+                    <li>熟悉标准操作流程与技术规范</li>
+                    <li>理解安全操作要求与风险防范措施</li>
+                    <li>学会常见故障识别与应急处理方法</li>
+                    <li>通过实操考核,获得操作资格认证</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 幻灯片3: 设备概述 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">撬棍机械概述</h1>
+                <p class="slide-subtitle">Equipment Overview</p>
+            </div>
+            <div class="slide-content">
+                <div class="two-column">
+                    <div class="column">
+                        <h3>主要组成部分</h3>
+                        <ul>
+                            <li>动力系统(液压/气动)</li>
+                            <li>杠杆臂与支点装置</li>
+                            <li>压力传感控制系统</li>
+                            <li>安全防护装置</li>
+                            <li>操作控制面板</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>技术参数</h3>
+                        <ul>
+                            <li>最大作用力: 50-200 kN</li>
+                            <li>工作行程: 100-500 mm</li>
+                            <li>工作压力: 16-25 MPa</li>
+                            <li>额定功率: 3-15 kW</li>
+                            <li>重量范围: 80-500 kg</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片4: 操作流程 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">标准操作流程</h1>
+                <p class="slide-subtitle">Standard Operating Procedure</p>
+            </div>
+            <div class="slide-content">
+                <ol class="steps">
+                    <li>操作前检查:检查设备完整性、液压油位、安全装置</li>
+                    <li>工作环境评估:确认作业空间、障碍物、支撑稳定性</li>
+                    <li>设备定位:正确放置设备,调整支点与作用点位置</li>
+                    <li>启动与测试:开启电源,低压测试各项功能</li>
+                    <li>正式作业:按规范施加压力,监控压力表读数</li>
+                    <li>作业完成:卸压、复位、关闭电源、清理现场</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- 幻灯片5: 安全注意事项 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">安全注意事项</h1>
+                <p class="slide-subtitle">Safety Precautions</p>
+            </div>
+            <div class="slide-content">
+                <ul class="content-list">
+                    <li>必须佩戴个人防护装备(安全帽、护目镜、防护手套)</li>
+                    <li>严禁超载使用,不得超过设备额定负荷</li>
+                    <li>作业区域设置警戒线,禁止无关人员进入</li>
+                    <li>定期维护保养,检查液压系统密封性</li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>⚠️ 紧急情况处理:</strong><br>
+                    如遇设备异响、漏油、压力异常,立即停止操作并上报。切勿私自拆卸维修,须由专业技术人员处理。
+                </div>
+            </div>
+        </div>
+
+        <!-- 幻灯片6: 总结 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1 class="slide-title">培训总结</h1>
+                <p class="slide-subtitle">Training Summary</p>
+            </div>
+            <div class="slide-content center-content">
+                <div class="content-title">考核要求</div>
+                <ul class="content-list" style="text-align: left; max-width: 800px; margin: 0 auto;">
+                    <li>理论考试:撬棍机械原理与安全规范(80分及格)</li>
+                    <li>实操考核:标准操作流程演示(需通过评审)</li>
+                    <li>定期复训:每年进行一次技能复核与更新培训</li>
+                </ul>
+                <div style="margin-top: 60px; font-size: 28px; color: #60a5fa;">
+                    <strong>安全第一 · 规范操作 · 持续改进</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-number">
+        <span id="current-slide">1</span> / <span id="total-slides">6</span>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" onclick="previousSlide()">◀ 上一页</button>
+        <button class="control-btn" onclick="nextSlide()">下一页 ▶</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function previousSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // 键盘控制
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                previousSlide();
+            }
+        });
+
+        // 触摸滑动支持
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 50) {
+                nextSlide();
+            } else if (touchEndX - touchStartX > 50) {
+                previousSlide();
+            }
+        });
+    </script>
+</body>
+</html>
